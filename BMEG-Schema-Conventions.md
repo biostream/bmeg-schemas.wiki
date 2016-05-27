@@ -1,3 +1,5 @@
+Schema conventions as of May 27, 2016.
+
 - Each message/node-type has a `name` field. This field is used to uniquely identify data outside of the graph database, e.g. during the import process. 
 - Edges<sup id="a1">[1](#f1)</sup>: We are using fields of type `repeated string` to represent edges between nodes. Edge field names start with a description of the edge relationship, followed by the word "Edges" and finally the `name` of the target message. For example, a `Biosample` could have a field `repeated string sampleOfEdgesIndividual` which declares that the `Biosample` is a sample of a certain `Individual`. 
 - We prefer "many-to-one" relationships, e.g. multiple `Biosample` nodes may reference a single `Individual`. 
